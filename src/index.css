@@ -1,0 +1,167 @@
+:root {
+  --bg-base:       #0c0c14;
+  --bg-panel:      #12121f;
+  --bg-card:       #1a1a2e;
+  --bg-raised:     #24243a;
+  --border:        #2a2a45;
+  --border-bright: #4a4a6e;
+  
+  /* Nuevos colores principales */
+  --cyan:          #00f5ff;
+  --cyan-dim:      #00b8c0;
+  --magenta:       #ff2eff;
+  --magenta-dim:   #c022c0;
+  
+  --text-1:        #f0f4ff;
+  --text-2:        #b0b8e0;
+  --text-3:        #7a7a9e;
+  
+  --mono:          'Share Tech Mono', monospace;
+  --display:       'Bebas Neue', sans-serif;
+  --body:          'DM Sans', sans-serif;
+  --sidebar-w:     340px;
+  --transition:    .25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*, *::before, *::after { 
+  box-sizing: border-box; 
+  margin: 0; 
+  padding: 0; 
+}
+
+html, body {
+  height: 100%;
+  background: var(--bg-base);
+  color: var(--text-1);
+  font-family: var(--body);
+  overflow: hidden;
+}
+
+/* Scanline más visible */
+body::before {
+  content: '';
+  position: fixed; 
+  inset: 0; 
+  z-index: 9999;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0px,
+    transparent 3px,
+    rgba(0, 245, 255, 0.03) 3px,
+    rgba(0, 245, 255, 0.03) 6px
+  );
+  pointer-events: none;
+}
+
+/* ===================== LAYOUT ===================== */
+.app {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+}
+
+.sidebar {
+  width: var(--sidebar-w);
+  min-width: var(--sidebar-w);
+  background: var(--bg-panel);
+  border-right: 2px solid var(--cyan-dim);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.sidebar-header {
+  padding: 28px 22px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-family: var(--display);
+  font-size: 32px;
+  letter-spacing: 5px;
+  background: linear-gradient(90deg, var(--cyan), var(--magenta));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 20px var(--cyan);
+}
+
+.course-title {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-3);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-top: 6px;
+}
+
+/* ===================== CUBES (más llamativos) ===================== */
+topic-cube .cube {
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  transition: var(--transition);
+}
+
+topic-cube:hover .cube {
+  border-color: var(--cyan);
+  box-shadow: 0 0 25px var(--cyan);
+  transform: scale(1.08) translateY(-4px);
+}
+
+topic-cube[state="active"] .cube {
+  border-color: var(--magenta);
+  background: #1f1f35;
+  box-shadow: 0 0 30px var(--magenta);
+}
+
+/* ===================== MAIN ===================== */
+.main-header {
+  padding: 20px 32px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-panel);
+}
+
+.breadcrumb .sep { color: var(--cyan); }
+.breadcrumb .current { color: var(--text-1); }
+
+/* Títulos más impactantes */
+.topic-title {
+  font-family: var(--display);
+  font-size: 56px;
+  letter-spacing: 4px;
+  background: linear-gradient(90deg, var(--cyan), var(--magenta));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 30px rgba(0, 245, 255, 0.5);
+}
+
+/* Highlights */
+.highlight-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  transition: var(--transition);
+}
+
+.highlight-card:hover {
+  border-color: var(--cyan);
+  background: var(--bg-raised);
+  box-shadow: 0 0 25px var(--cyan-dim);
+  transform: translateY(-4px);
+}
+
+/* Slides */
+.slide-dot.active {
+  background: var(--magenta);
+  color: white;
+  box-shadow: 0 0 15px var(--magenta);
+}
+
+/* Scrollbars neon */
+.sidebar-body::-webkit-scrollbar-thumb,
+.main-body::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--cyan), var(--magenta));
+  border-radius: 10px;
+}
+
+.main-body::-webkit-scrollbar-thumb:hover {
+  background: var(--cyan);
+}
